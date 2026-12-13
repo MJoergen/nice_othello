@@ -1,5 +1,5 @@
 /***************************************************************
- * screen.c: the windowed front end, on the 80x25 character screen.
+ * screen.c: the windowed front end, on the 80x32 character screen.
  *
  * The board takes the left half of the screen: 8x8 squares of 5
  * columns and 3 rows each, row 1 at the top, with the rows' numbers in
@@ -8,6 +8,7 @@
  * marks each square where the player may move. The right half has the
  * players and their discs, the state of the game, the level, what the
  * engine is thinking, the moves, the move being typed, and the keys.
+ * Both take rows 0 to 24, and the rows below are blank.
  *
  * The keys:
  *   Arrows          move the cursor on the board
@@ -31,7 +32,7 @@
  * The program copies the character ROM into the font RAM, with
  * Spleen's letters, writes the glyphs of the disc and the dot over
  * the codes from 0x80 on, and shows the font RAM (nice_cpu's
- * SYSTEM.md §1.8). On Q it shows the ROM again.
+ * DEVICES.md §1.8). On Q it shows the ROM again.
  *
  * Each move is also written to the console, as "move d3" or "move
  * pass", the end of the game as "result ...", and the position at the
@@ -73,6 +74,9 @@ enum
     PANEL   = 0x123,                          // The background of the rest
     TEXT    = 0xCCC, BRIGHT = 0xFFF, DIM = 0x89A, WARN = 0xFA4
 };
+
+// The rows of the board and of the right half: 8 of 3, and the letters.
+#define BOARD_ROWS 25
 
 // The first column of the right half.
 #define PX 42
@@ -436,6 +440,16 @@ static void draw_input(void)
     draw_line(ROW_MSG, COLOR(PANEL, WARN), message);
 }
 
+// Blanks the rows below the board, once: the monitor runs a program
+// with BASIC's text still on the screen, and draw_all writes only the
+// rows above.
+static void clear_below(void)
+{
+    for (int row = BOARD_ROWS; row < NICE_SCREEN_ROWS; ++row)
+        for (int col = 0; col < 80; ++col)
+            put(col, row, COLOR(PANEL, TEXT), ' ');
+}
+
 static void draw_all(void)
 {
     draw_board();
@@ -762,6 +776,7 @@ int main(void)
     cur_row = 2;
     live = platform_on_board();
     font_init();
+    clear_below();
     new_game();
 
     for (;;)
