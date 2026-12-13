@@ -112,9 +112,9 @@ main ones:
 ## In niceemu
 
 The front ends for niceemu run in the niceemu of nice_cpu's
-[V2.4 release](https://github.com/MJoergen/nice_cpu/releases/tag/V2.4):
-`niceemu-V2.4-x86_64-linux.tar.gz` runs the text front end, and the
-window build, `niceemu-window-V2.4-x86_64-linux.tar.gz`, runs both.
+[V3.3 release](https://github.com/MJoergen/nice_cpu/releases/tag/V3.3):
+`niceemu-V3.3-x86_64-linux.tar.gz` runs the text front end, and the
+window build, `niceemu-window-V3.3-x86_64-linux.tar.gz`, runs both.
 From the archive:
 
     niceemu --step-time niceemu/nice_othello-text-niceemu-TAG.bin
