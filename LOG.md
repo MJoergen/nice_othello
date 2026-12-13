@@ -2,6 +2,40 @@
 
 Investigations made during the development (doc/HISTORY.md), newest first.
 
+## 2026-12-13: nice_cpu V3.3, and NiceMonMEGA65 V3.3
+
+The pin went from V2.4 to V3.3, and the board builds are for
+NiceMonMEGA65 V3.3 or later. nice_cpu V3.4 came out the same day; no
+release of NiceMonMEGA65 runs it yet.
+
+- `make test` passes, and no `*.expected` file changes.
+- Size, by `make size`, in words:
+
+  | Build | Code at V2.4 | Code at V3.3 | Needs | Budget | Image | Image budget |
+  |---|---:|---:|---:|---:|---:|---:|
+  | Text | 18272 | 16246 | 82385 | 90074 | 81782 | 89088 |
+  | Windowed | 14261 | 12992 | 78907 | 90074 | 78528 | 89088 |
+
+  The code is with the runtime. The windowed front end's 12992 have 96
+  words for blanking the rows below the board; without them it was
+  12896.
+- The monitor's RAM: from NiceMonMEGA65 V3.1 on, a program has the
+  words 0x8000 to 0x1DFFF, 88K, where the budget was 92K, less 38 that
+  the monitor's routines and `SYS` take of the stack. `LOAD` writes no
+  word in the stack's first 1K words, so the image must end below
+  0x1DC00.
+- Speed, in the steps of the tests in niceemu: `nice_search` took
+  133512885 steps, where 135008122 at V2.4, 1.1% fewer, `nice_perft7`
+  10616357, where 10724465, 1.0% fewer, and `nice_ffo1` 256575816,
+  where 259541830, 1.1% fewer.
+- The rows below the board: the screen has 32 rows, and `SYS` runs a
+  program with BASIC's text still on it. The MEGA65 build of the
+  windowed front end, in niceemu with X in rows 25 to 31 before its
+  start, left all 7 rows of them, and leaves none now.
+- The board is not run yet under V3.3, so its steps a second, 61
+  million under V2.4.1, and the times of the levels in README.md, are
+  not measured again.
+
 ## 2026-11-22: The check on the board for V1.0
 
 `make release-check ETH=192.168.1.67` on `34fd7d5`, a MEGA65 under

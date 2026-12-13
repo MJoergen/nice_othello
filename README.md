@@ -37,15 +37,17 @@ and the top of the windowed front end's panel.
 ## On the MEGA65
 
 `nice_othello-TAG.bin` runs on the MEGA65 under the monitor of
-[NiceMonMEGA65](https://github.com/MJoergen/NiceMonMEGA65). BASIC's
-`LOAD` loads it from a FAT32 SD card, so the board needs no host.
+[NiceMonMEGA65](https://github.com/MJoergen/NiceMonMEGA65), V3.3 or
+later. [RELEASE_NOTES.md](RELEASE_NOTES.md) has the monitor of each
+release before V1.1. BASIC's `LOAD` loads it from a FAT32 SD card, so
+the board needs no host.
 
 On a PC, make the folder `NICE` in the root of the card and copy
 `mega65/nice_othello-TAG.bin` from the release into it. Put the card
 in the MEGA65 and type at BASIC's `READY.`, with the release's tag,
 such as:
 
-    RUN "nice_othello-V1.0.bin"
+    RUN "nice_othello-V1.1.bin"
 
 `nice_othello-text-TAG.bin` is the text front end, on the monitor's
 console: the UART, or the Ethernet port (NiceMonMEGA65's README says
@@ -53,7 +55,7 @@ how to reach it).
 
 ## Playing
 
-The board is on the left of the 80×25 screen; a dot marks each square
+The board is on the left of the 80×32 screen; a dot marks each square
 where you may move. Move with the cursor keys and RETURN, or type a
 move such as `d3` and RETURN. Space is RETURN, INST/DEL erases a typed
 move, and ESC drops it. A side with no move passes by itself.
@@ -170,7 +172,7 @@ as discs are placed and flipped, so an evaluation is the sum alone.
 
 The builds use the 2×5 corner (8 places), the edge (4), and the
 diagonals of 4 to 8 squares: 75412 weights of 16 bits, in one stage
-for the whole game. The MEGA65's monitor gives a program 92K words, so
+for the whole game. The MEGA65's monitor gives a program 88K words, so
 the patterns were chosen by measurement: the strength each adds,
 against the words it costs (doc/HISTORY.md, LOG.md).
 

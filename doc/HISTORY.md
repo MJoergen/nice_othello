@@ -161,10 +161,25 @@ The README, which was the plan, became the user's: how to get, run,
 and play the release, and how the engine works. The plan is in the
 README of commit `9c424bc`, and its stages above.
 
+## V1.1: nice_cpu V3.3 and NiceMonMEGA65 V3.3 (2026-12-13)
+
+The work was on the branch `dev-V1.1`, after nice_chess V1.3, which
+made the same move. nice_cpu went from V2.4 to V3.3, the release that
+the core of NiceMonMEGA65 V3.3 runs: its one-word jumps and calls made
+the code 9 to 11% smaller, and changed no output. The board tools
+took the new names of NiceMonMEGA65's tools, and `make size` the
+smaller budget of its monitor, 88K words (LOG.md). The screen had 32
+rows now, and the windowed front end, written for 25, left BASIC's
+text in the others; it blanks them.
+
+nice_cpu V3.1 and V3.2 also brought sound, a bitmap mode, sprites, and
+the keys held down. The front ends use none of them.
+
 ## Decisions
 
-1. nice_cpu was pinned to V2.0, the release nice_chess used, and is
-   pinned to V2.4, the latest, for the release V1.0.
+1. nice_cpu was pinned to V2.0, the release nice_chess used, to V2.4
+   for the release V1.0, and is pinned to V3.3, the release of the core
+   of NiceMonMEGA65 V3.3, for V1.1.
 2. Black is X and white is O, and a position is 64 characters and the
    side to move, as in Edax and NBoard, so that positions can be passed
    between them.

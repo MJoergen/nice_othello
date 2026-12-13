@@ -14,6 +14,39 @@ A release is named `Vmajor.minor`, and its files are
 the release is built with, and the NiceMonMEGA65 release it was
 checked on.
 
+## V1.1
+
+The builds for NiceMonMEGA65 V3.3, with nice_cpu V3.3. The engine
+plays as in V1.0.
+
+**What it needs**
+
+- The MEGA65 builds need the monitor of NiceMonMEGA65 V3.3 or later.
+  They are built with nice_cpu V3.3, whose jumps and calls of one word
+  halt the core of a monitor before V3.0. From the SD card, as before:
+  `RUN "nice_othello-V1.1.bin"`.
+- The builds for niceemu need niceemu of nice_cpu V3.3, the window
+  build for the windowed front end.
+- The host build is for x86_64 Linux, linked statically.
+- Built with nice_cpu V3.3.
+
+**The builds**
+
+- The windowed front end blanks the rows below the board. The screen
+  has 32 rows from NiceMonMEGA65 V3.2 on, and V1.0 leaves BASIC's text
+  in the last 7.
+- The text front end for the MEGA65 has 11% less code, and the windowed
+  one 9%. A search takes about 1% fewer steps, with the same moves,
+  scores, and nodes.
+
+**From a checkout**
+
+- The board targets, `make board-test` and the others, need a checkout
+  of NiceMonMEGA65 V3.3 or later, with its submodule nice_cpu.
+- `make size` checks the builds against the 88K words that the monitor
+  gives a program, where 92K, and that each image ends below the words
+  that `LOAD` writes.
+
 ## V1.0 (2026-11-22)
 
 The first release: an Othello engine whose evaluation learned by
