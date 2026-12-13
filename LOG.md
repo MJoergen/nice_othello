@@ -2,6 +2,20 @@
 
 Investigations made during the development (doc/HISTORY.md), newest first.
 
+## 2026-12-13: The check on the board for V1.1
+
+`make release-check ETH=192.168.1.67` on `1fb0b5a`, a MEGA65 whose
+monitor calls itself `NiceMon V3.3.1`, which is not released yet, with
+the tools of the checkout at `V3.3-31-g3ba0c6b`. V3.3 itself was not
+run.
+
+- `make board-test`: text, search, nboard, perft7, and screen pass, in
+  21 seconds. The screen is now compared in all its 32 rows, so
+  BASIC's text is gone from below the board.
+- `make board-match`: the board won both games, 48-16 and 39-25 (the
+  host 0/2, -46 discs), with no move that was not legal, in 208
+  seconds.
+
 ## 2026-12-13: nice_cpu V3.3, and NiceMonMEGA65 V3.3
 
 The pin went from V2.4 to V3.3, and the board builds are for

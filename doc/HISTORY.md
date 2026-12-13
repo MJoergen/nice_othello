@@ -170,7 +170,9 @@ the code 9 to 11% smaller, and changed no output. The board tools
 took the new names of NiceMonMEGA65's tools, and `make size` the
 smaller budget of its monitor, 88K words (LOG.md). The screen had 32
 rows now, and the windowed front end, written for 25, left BASIC's
-text in the others; it blanks them.
+text in the others; it blanks them. The board was measured again, at
+58 million steps a second in the middle game and 61 million in a solve
+(#2), and passed the check under the coming V3.3.1 of NiceMonMEGA65.
 
 nice_cpu V3.1 and V3.2 also brought sound, a bitmap mode, sprites, and
 the keys held down. The front ends use none of them.

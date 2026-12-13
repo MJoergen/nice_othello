@@ -50,6 +50,10 @@ plays as in V1.0.
   gives a program, where 92K, and that each image ends below the words
   that `LOAD` writes.
 
+Checked on a MEGA65 under NiceMonMEGA65 V3.3.1, before its release,
+whose core runs nice_cpu V3.3: `make board-test` passed, and in
+`make board-match` the board won both games, with no illegal move.
+
 ## V1.0 (2026-11-22)
 
 The first release: an Othello engine whose evaluation learned by
