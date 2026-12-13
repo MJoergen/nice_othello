@@ -38,6 +38,9 @@ plays as in V1.0.
 - The text front end for the MEGA65 has 11% less code, and the windowed
   one 9%. A search takes about 1% fewer steps, with the same moves,
   scores, and nodes.
+- README.md's slowest move of level 5 in the middle game is 6.0
+  seconds, where 5.7: the MEGA65 was measured at 58 million steps a
+  second there, and 61 million when it solves. The engine is no slower.
 
 **From a checkout**
 

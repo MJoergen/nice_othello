@@ -14,7 +14,7 @@
 // difference of two readings means anything, as uint32_t.
 //
 // In niceemu, a microsecond is one step (one instruction), which the
-// pipelined core on the MEGA65 runs in about 1/70 of a microsecond.
+// pipelined core on the MEGA65 runs in about 1/58 of a microsecond.
 uint32_t platform_micros(void);
 
 // The time a move takes by default, in microseconds of
@@ -30,7 +30,7 @@ int platform_solve_empties(void);
 
 // The counts of platform_micros in a second of the players' clocks: a
 // million on a PC and on a board, where the clock is real, and in
-// niceemu 54 million steps, which the MEGA65 runs in a second, so that
+// niceemu 58 million steps, which the MEGA65 runs in a second, so that
 // the clocks there show the time the board would take.
 uint32_t platform_clock_second(void);
 

@@ -76,8 +76,9 @@ when the user asks.
   bounds is not caught there; the host build's asserts are the check.
   `make size` must pass.
 - Speed is measured in niceemu steps, which are deterministic. Report
-  figures as steps, and as seconds on the board at about 54 million
-  steps a second (nice_chess's figure, until measured for this program).
+  figures as steps, and as seconds on the board at about 58 million
+  steps a second in the middle game, and 61 million for a solve
+  (LOG.md, 2026-12-13).
 - Change a `*.expected` file only when the output changed on purpose,
   and say how in the commit message. The expected counts of perft are
   the published ones (OEIS A124004), the scores of the FFO positions

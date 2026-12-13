@@ -36,26 +36,27 @@ int platform_on_board(void)
     return board;
 }
 
-// 300 million steps in niceemu, about 7 seconds there and 5.5 on the
-// MEGA65, which runs about 54 million steps a second of nice_chess
-// (to be measured for this program).
+// 300 million steps in niceemu, about 5 seconds on the MEGA65, which
+// runs about 58 million steps a second of a search in the middle game,
+// and 61 million of a solve (LOG.md, 2026-12-13).
 // On a board, where the clock is real, 5 seconds.
 uint32_t platform_move_time(void)
 {
     return platform_on_board() ? 5000000 : 300000000;
 }
 
-// To be measured (LOG.md).
+// The worst solve from 14 empty squares in the games of LOG.md
+// (2026-11-15) takes about 3 seconds on the MEGA65, and from 16, 13.
 int platform_solve_empties(void)
 {
     return 14;
 }
 
-// The MEGA65 runs about 54 million steps a second of nice_chess (to be
-// measured for this program).
+// The MEGA65's steps a second in the middle game, as at
+// platform_move_time.
 uint32_t platform_clock_second(void)
 {
-    return platform_on_board() ? 1000000 : 54000000;
+    return platform_on_board() ? 1000000 : 58000000;
 }
 
 // On a board, the clock and the cycle counter at the first call, which

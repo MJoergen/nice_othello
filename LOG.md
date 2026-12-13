@@ -32,9 +32,23 @@ release of NiceMonMEGA65 runs it yet.
   program with BASIC's text still on it. The MEGA65 build of the
   windowed front end, in niceemu with X in rows 25 to 31 before its
   start, left all 7 rows of them, and leaves none now.
-- The board is not run yet under V3.3, so its steps a second, 61
-  million under V2.4.1, and the times of the levels in README.md, are
-  not measured again.
+- The speed of the board (#2), on a MEGA65 whose monitor calls itself
+  `NiceMon V3.3.1`: the same input to the MEGA65's text front end in
+  niceemu and on the board, for the searches of more than 5 million
+  steps, which print the same lines but for the time:
+
+  | Searches | | Million steps a second |
+  |---|---:|---:|
+  | The solves of FFO #1 in `search.input`, 14 empty squares | 2 | 61.5 |
+  | `new`, then `go` at depth 7 (6 for two small ones) and level 5 | 8 | 56.9 to 57.8, median 57.5 |
+
+  So the 61 million of V1.0 holds for a solve, and a search in the
+  middle game runs at 58. The code has 58 million where it had
+  nice_chess's 54. The times of README.md are the worst steps of
+  2026-11-15 at these two speeds: level 5's worst move in the middle
+  game is 6.0 seconds, where 5.7, and the others stay. The 300 million
+  steps of `go` in niceemu are 5.2 and 4.9 seconds of the board, so
+  they stay for its 5 seconds.
 
 ## 2026-11-22: The check on the board for V1.0
 

@@ -80,11 +80,12 @@ squares from which the engine plays the end of the game perfectly:
 | 2 | 2 | 10 | 0.01 s | 0.06 s | 34% |
 | 3 | 4 | 12 | 0.08 s | 0.63 s | 47% |
 | 4 | 6 | 14 | 1.3 s | 2.9 s | 44% |
-| 5 | 7 | 16 | 5.7 s | 13 s | 42% |
+| 5 | 7 | 16 | 6.0 s | 13 s | 42% |
 
 The times are the worst moves of games of self-play, measured in
 niceemu ([LOG.md](https://github.com/MJoergen/nice_othello/blob/main/LOG.md)),
-at the 61 million steps a second that the MEGA65 runs this program.
+at the steps a second that the MEGA65 runs: 58 million in the middle
+game, and 61 million when it solves.
 Most moves take much less. The last column is the score against Edax
 4.7 at its level of the same number, which searches less deep, by
 `make rate`. A level plays the same moves on the MEGA65, in niceemu,
