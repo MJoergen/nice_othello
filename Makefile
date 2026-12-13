@@ -49,9 +49,13 @@ FFO20       = deps/ffo/fforum-20-39.obf
 FFO1_NICE   = build/test/ffo1-3.obf
 
 # The MEGA65 gives a program under the monitor the words 0x8000 to
-# 0x1EFFF, 92K, for its image, its linear memory, and the NICE stack
-# (NiceMonMEGA65 V1.2.1, as in nice_chess).
-BUDGET = 94176
+# 0x1DFFF, 88K, for its image, its linear memory, and the NICE stack,
+# which the monitor's routines share and use at most 36 words of, and
+# BASIC's SYS 2 more; BASIC's variables are above, from 0x1E000. LOAD
+# writes no word in the stack's first 1K words, so the image ends below
+# 0x1DC00 (NiceMonMEGA65 V3.3, monitor/README.md).
+BUDGET = 90074
+IMAGE_BUDGET = 89088
 
 ENGINE  = $(wildcard src/engine/*.c)
 # The headers, and the Makefile, whose flags every build takes, so that
@@ -85,7 +89,7 @@ NT_FLAGS = -D NT_MASK=$(NT_MASK) -D NT_STAGES=$(NT_STAGES) -D 'NT_WEIGHTS="weigh
 # checks of wasm's memory accesses, which the host builds' asserts and
 # CHECK_STATE stand in for. --trust-alignment leaves out the alignment
 # test of each access of 4 bytes, and --byte-windows reaches the memory
-# through the byte windows of nice_cpu's SYSTEM.md §9 (niceemu and
+# through the byte windows of nice_cpu's DEVICES.md §9 (niceemu and
 # NiceMonMEGA65 from V2.0 on), as in nice_chess. The memory is four
 # pages, 256 KB, for the table's 64 KB, the weights' 151 KB, the move
 # stack, and the stack; a fifth page would not fit the board's budget.
@@ -336,18 +340,19 @@ match-random: build/host/othello_fast
 size: build/mega65/othello_text.bin build/mega65/othello_screen.bin build/test/mon_othello_text.bin \
       build/test/mon_othello_screen.bin | $(NICEEMU)
 	$(PYTHON) tools/size.py --emu $(NICEEMU) --input tests/size.input --run build/test/mon_othello_text.bin \
-	  --budget $(BUDGET) --check build/mega65/othello_text.bin
+	  --budget $(BUDGET) --image-budget $(IMAGE_BUDGET) --check build/mega65/othello_text.bin
 	$(PYTHON) tools/size.py --emu $(NICEEMU) --input tests/screen_game.keys --run build/test/mon_othello_screen.bin \
-	  --budget $(BUDGET) --check build/mega65/othello_screen.bin
+	  --budget $(BUDGET) --image-budget $(IMAGE_BUDGET) --check build/mega65/othello_screen.bin
 
-# The board. load.py loads a program under the monitor and types r, which
-# runs it; what it prints then comes on the line, such as nc IP 4510 or
-# picocom -b 2000000 DEVICE (NiceMonMEGA65's tools/README.md).
+# The board. NiceMonMEGA65's nicemon.py load --monitor loads a program
+# under the monitor and types SYS 0x8000, which runs it; what it prints
+# then comes on the line, such as nc IP 4510 or picocom -b 230400
+# DEVICE (NiceMonMEGA65's tools/README.md).
 board-text: build/mega65/othello_text.bin
-	$(PYTHON) $(NICEMON)/tools/load.py $(BOARDLINK) --monitor $<
+	$(PYTHON) $(NICEMON)/tools/nicemon.py load $(BOARDLINK) --monitor $<
 
 board-screen: build/mega65/othello_screen.bin
-	$(PYTHON) $(NICEMON)/tools/load.py $(BOARDLINK) --monitor $<
+	$(PYTHON) $(NICEMON)/tools/nicemon.py load $(BOARDLINK) --monitor $<
 
 # The tests of nice-test that run the MEGA65 builds, on the board. Their
 # searches are by depth, by nodes, or by level, or end before the time

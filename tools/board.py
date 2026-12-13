@@ -5,10 +5,10 @@ Usage: board.py [--nicemon DIR] LINK [-i INPUT] [-s | --color] PROG.bin
 
 Loads PROG.bin, built with nicebuild.py --monitor, into the board
 through the debug link of NiceMonMEGA65, types the run command of its
-tools/load.py (SYS 0x8000 to BASIC, from NiceMonMEGA65 V2.2.1 on), which
-runs the program, and is then the program's console: INPUT (a file, or
-stdin) goes to the program, paced to its input buffer, and what it
-prints comes to stdout. The run ends when the monitor prints Returned,
+tools/lib/load.py, SYS 0x8000 to BASIC, which runs the program, and is
+then the program's console: INPUT (a file, or stdin) goes to the
+program, paced to its input buffer, and what it prints comes to
+stdout. The run ends when the monitor prints Returned,
 as the program has returned to it. If the program is still running once
 the input has gone in and it has been quiet for --settle seconds, the
 screen is read, and then a break ends the program's input, as the end
@@ -19,7 +19,9 @@ so that a run on the board can be compared with one in niceemu.
 LINK is how to reach the board, as NiceMonMEGA65's tools take it:
 --eth HOST for its Ethernet port, or --port DEVICE for its debug UART.
 --nicemon DIR (or $NICEMON, or ../NiceMonMEGA65) is a checkout of
-NiceMonMEGA65, whose tools/ has the link, in Python with no packages.
+NiceMonMEGA65, V3.3 or later, with its submodule nice_cpu: its
+tools/lib/ has the link, over nice_cpu's debugger/, in Python with no
+packages.
 
 match.py imports the class Board here, to play the text front end on
 the board as it plays one on the host.
@@ -36,21 +38,25 @@ import sys
 import time
 
 SCREEN = 0xFFFF0000
-SCREEN_WORDS = 2000
-
-
-# The module of NiceMonMEGA65's tools with the debug link: boardlink.py
-# from its V1.9 on, nicelink.py before
-LINK_MODULES = ("boardlink", "nicelink")
+SCREEN_ROWS = 32
+SCREEN_WORDS = 80 * SCREEN_ROWS
 
 
 def tools_dir(nicemon: str | None) -> str:
+    """NiceMonMEGA65's tools/, whose package lib/ has the debug link,
+    boardlink.py, and the loader, load.py. They import nicelink.py and
+    nicebin.py from debugger/ of the checkout's submodule nice_cpu,
+    which a clone without its submodules lacks."""
     d = nicemon or os.environ.get("NICEMON") or os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "NiceMonMEGA65")
     tools = os.path.join(d, "tools")
-    if not any(os.path.exists(os.path.join(tools, m + ".py")) for m in LINK_MODULES):
-        sys.exit(f"board.py: {tools}/boardlink.py not found; --nicemon DIR or NICEMON=DIR "
-                 "names a checkout of NiceMonMEGA65")
+    if not all(os.path.exists(os.path.join(tools, "lib", m + ".py")) for m in ("boardlink", "load")):
+        sys.exit(f"board.py: {tools}/lib/boardlink.py not found; --nicemon DIR or NICEMON=DIR "
+                 "names a checkout of NiceMonMEGA65, V3.3 or later")
+    debugger = os.path.join(d, "nice_cpu", "debugger")
+    if not all(os.path.exists(os.path.join(debugger, m + ".py")) for m in ("nicelink", "nicebin")):
+        sys.exit(f"board.py: {debugger}/nicelink.py not found; the checkout of NiceMonMEGA65 "
+                 "needs its submodule nice_cpu: git submodule update --init, in it")
     return tools
 
 
@@ -60,9 +66,8 @@ class Board:
     def __init__(self, nicemon: str | None, link_args: list[str], binfile: str):
         tools = tools_dir(nicemon)
         sys.path.insert(0, tools)
-        import load as loader  # noqa: E402  NiceMonMEGA65/tools/load.py
-        nicelink = importlib.import_module(next(
-            m for m in LINK_MODULES if os.path.exists(os.path.join(tools, m + ".py"))))
+        loader = importlib.import_module("lib.load")
+        nicelink = importlib.import_module("lib.boardlink")
 
         self.nicelink = nicelink
         ap = argparse.ArgumentParser(prog="board.py")
@@ -129,7 +134,7 @@ class Board:
         return lines
 
     def screen(self) -> list[int]:
-        """The 2000 words of the screen. The core is paused for the
+        """The words of the screen. The core is paused for the
         read, and goes on afterwards."""
         nl = self.nicelink
         self.link.control(nl.PAUSE)
@@ -149,7 +154,7 @@ class Board:
 def screen_lines(words: list[int]) -> list[str]:
     """The screen as niceemu --screen prints it."""
     chars = "".join(chr(w & 0xFF) if 0x20 < w & 0xFF < 0x7F else " " for w in words)
-    rows = [chars[y * 80:(y + 1) * 80].rstrip() for y in range(25)]
+    rows = [chars[y * 80:(y + 1) * 80].rstrip() for y in range(SCREEN_ROWS)]
     while rows and not rows[-1]:
         rows.pop()
     return ["Screen:"] + [f"|{row}" for row in rows]
@@ -165,7 +170,7 @@ def color_lines(words: list[int]) -> list[str]:
     at its end."""
     rows = []
     last = 0
-    for y in range(25):
+    for y in range(SCREEN_ROWS):
         row = words[y * 80:(y + 1) * 80]
         chars = "".join(chr(w & 0xFF) if 0x20 < w & 0xFF < 0x7F else " " for w in row)
         if chars.strip():
