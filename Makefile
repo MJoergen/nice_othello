@@ -48,14 +48,17 @@ FFO20       = deps/ffo/fforum-20-39.obf
 # The first 3 positions of FFO1, for niceemu (about 300 million steps).
 FFO1_NICE   = build/test/ffo1-3.obf
 
-# The MEGA65 gives a program under the monitor the words 0x8000 to
-# 0x1DFFF, 88K, for its image, its linear memory, and the NICE stack,
+# The MEGA65 gives a program under the monitor the words 0x40000 to
+# 0x5DFFF, 120K, for its image, its linear memory, and the NICE stack,
 # which the monitor's routines share and use at most 36 words of, and
-# BASIC's SYS 2 more; BASIC's variables are above, from 0x1E000. LOAD
-# writes no word in the stack's first 1K words, so the image ends below
-# 0x1DC00 (NiceMonMEGA65 V3.3, monitor/README.md).
-BUDGET = 90074
-IMAGE_BUDGET = 89088
+# BASIC's SYS 2 more; the monitor's and BASIC's variables are above,
+# from 0x5E000. LOAD writes no word in the stack's first 1K words, from
+# 0x5DC00, nor in the TLS area of the client below them, from 0x5C800,
+# so the image ends below 0x5C800 (NiceMonMEGA65 V4.0.1,
+# monitor/README.md). The program uses no TLS, so its stack may take
+# the TLS area.
+BUDGET = 122842
+IMAGE_BUDGET = 116736
 
 ENGINE  = $(wildcard src/engine/*.c)
 # The headers, and the Makefile, whose flags every build takes, so that
@@ -92,10 +95,10 @@ NT_FLAGS = -D NT_MASK=$(NT_MASK) -D NT_STAGES=$(NT_STAGES) -D 'NT_WEIGHTS="weigh
 # through the byte windows of nice_cpu's DEVICES.md §9 (niceemu and
 # NiceMonMEGA65 from V2.0 on), as in nice_chess. The memory is four
 # pages, 256 KB, for the table's 64 KB, the weights' 151 KB, the move
-# stack, and the stack; a fifth page would not fit the board's budget.
+# stack, and the stack.
 NICEFLAGS = -O 2 -D NDEBUG -D TT_BITS=$(TT_BITS) $(NT_FLAGS) --no-bounds-checks --trust-alignment \
             --byte-windows --stack 8192 --memory 262144 --symbols --keep
-# The MEGA65: the same, built for the monitor, which loads it at 0x8000.
+# The MEGA65: the same, built for the monitor, which loads it at 0x40000.
 MONFLAGS = $(NICEFLAGS) --monitor
 
 # The host: with asserts, and a check of the moves and the flips of
@@ -147,10 +150,10 @@ help:
 	@echo "  make clean         remove build/"
 	@echo "  make distclean     remove build/ and deps/"
 	@echo ""
-	@echo "On the MEGA65, under NiceMonMEGA65's monitor, with ETH=IP (the board's"
-	@echo "Ethernet port) or PORT=/dev/ttyUSBn (its debug UART), and the tools of a"
-	@echo "checkout of NiceMonMEGA65, V3.3 or later, with its submodule nice_cpu"
-	@echo "(NICEMON=DIR, ../NiceMonMEGA65 by default):"
+	@echo "On the MEGA65, under the monitor of NiceMonMEGA65 V4.0 or later, with ETH=IP"
+	@echo "(the board's Ethernet port) or PORT=/dev/ttyUSBn (its debug UART), and the"
+	@echo "tools of a checkout of NiceMonMEGA65, V4.0 or later, with its submodule"
+	@echo "nice_cpu (NICEMON=DIR, ../NiceMonMEGA65 by default):"
 	@echo ""
 	@echo "  make edax          fetch and build Edax, and its weights, into deps/edax"
 	@echo "  make rate          the levels against Edax's (RATE_PAIRS, RATE_OPENINGS), a few minutes"
@@ -205,7 +208,7 @@ build/nice/randgames.bin: $(ENGINE) $(HEADERS) tests/randgames.c $(TOOLCHAIN)
 	@mkdir -p $(@D)
 	$(NICEBUILD) $(NICEFLAGS) -D RANDGAMES=$(RANDGAMES_NICE) -o $@ $(ENGINE) tests/randgames.c
 
-# nice_cpu's stand-in for a monitor at 0, which runs a program at 0x8000
+# nice_cpu's stand-in for a monitor at 0, which runs a program at 0x40000
 # as the monitor does, so that the MEGA65 build runs in niceemu too,
 # joined after it (a .bin file is address and word pairs).
 build/nice/monstub.bin: $(NICE_CPU)/runtime/test/monitor.nasm $(TOOLCHAIN)
@@ -346,7 +349,7 @@ size: build/mega65/othello_text.bin build/mega65/othello_screen.bin build/test/m
 	  --budget $(BUDGET) --image-budget $(IMAGE_BUDGET) --check build/mega65/othello_screen.bin
 
 # The board. NiceMonMEGA65's nicemon.py load --monitor loads a program
-# under the monitor and types SYS 0x8000, which runs it; what it prints
+# under the monitor and types SYS 0x40000, which runs it; what it prints
 # then comes on the line, such as nc IP 4510 or picocom -b 230400
 # DEVICE (NiceMonMEGA65's tools/README.md).
 board-text: build/mega65/othello_text.bin

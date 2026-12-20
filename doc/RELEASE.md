@@ -47,7 +47,7 @@ merged into `main` before step 1, and an issue lists what it needs.
 - `gh`, logged in to an account that may push to the repository.
 - A MEGA65 under NiceMonMEGA65's monitor, at the release whose notes
   will be named, on its Ethernet port (`ETH=IP`) or its debug UART
-  (`PORT=DEVICE`), and a checkout of NiceMonMEGA65, V3.3 or later,
+  (`PORT=DEVICE`), and a checkout of NiceMonMEGA65, V4.0 or later,
   with its submodule nice_cpu, for its tools (`NICEMON=DIR`,
   `../NiceMonMEGA65` by default).
 

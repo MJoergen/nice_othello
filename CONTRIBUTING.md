@@ -22,7 +22,7 @@ has it on Debian and Ubuntu, `glibc-static` on Fedora.
     make weights     # make those weights the builds' (src/engine/ntuple_weights.bin)
     make edax        # fetch and build Edax at its pinned commit, with its weights
     make rate        # the 5 levels against Edax's levels 1 to 5 (a few minutes)
-    make size        # the size of the MEGA65 build, against the 88K words the monitor leaves it
+    make size        # the size of the MEGA65 build, against the 120K words the monitor leaves it
     make dist        # the archive of a release, and SHA256SUMS, in build/dist/
 
 To use local copies of nice_cpu and niceemu instead, pass `NICE_CPU=DIR`
@@ -93,9 +93,9 @@ patterns and stages, in `build/variants/NAME/`.
 load the text front end, or the windowed one, under NiceMonMEGA65's
 monitor and run it. The keys of the windowed front end are at the top
 of `src/ui/screen.c`, and on its screen. Both need a checkout of
-NiceMonMEGA65, V3.3 or later, with its submodule nice_cpu
+NiceMonMEGA65, V4.0 or later, with its submodule nice_cpu
 (`NICEMON=DIR`, `../NiceMonMEGA65` by default), and a board that runs
-V3.3 or later.
+V4.0 or later.
 
     make board-test ETH=IP
     make board-match ETH=IP

@@ -37,9 +37,9 @@ and the top of the windowed front end's panel.
 ## On the MEGA65
 
 `nice_othello-TAG.bin` runs on the MEGA65 under the monitor of
-[NiceMonMEGA65](https://github.com/MJoergen/NiceMonMEGA65), V3.3 or
+[NiceMonMEGA65](https://github.com/MJoergen/NiceMonMEGA65), V4.0 or
 later. [RELEASE_NOTES.md](RELEASE_NOTES.md) has the monitor of each
-release before V1.1. BASIC's `LOAD` loads it from a FAT32 SD card, so
+earlier release. BASIC's `LOAD` loads it from a FAT32 SD card, so
 the board needs no host.
 
 On a PC, make the folder `NICE` in the root of the card and copy
@@ -173,8 +173,8 @@ as discs are placed and flipped, so an evaluation is the sum alone.
 
 The builds use the 2×5 corner (8 places), the edge (4), and the
 diagonals of 4 to 8 squares: 75412 weights of 16 bits, in one stage
-for the whole game. The MEGA65's monitor gives a program 88K words, so
-the patterns were chosen by measurement: the strength each adds,
+for the whole game. The MEGA65's monitor gave a program 88K words when
+they were chosen, 120K now, so the patterns were chosen by measurement: the strength each adds,
 against the words it costs (doc/HISTORY.md, LOG.md).
 
 ### Learning by self-play

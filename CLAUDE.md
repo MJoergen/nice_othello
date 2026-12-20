@@ -57,12 +57,12 @@ NiceMonMEGA65's monitor, and on the host. See README.md for the design.
     make weights        # make those weights the builds' (src/engine/ntuple_weights.bin)
     make edax           # Edax, built, into deps/edax (for make rate)
     make rate           # the levels against Edax's (a few minutes)
-    make size           # the MEGA65 builds against the 88K-word budget
+    make size           # the MEGA65 builds against the 120K-word budget
     make dist           # the archive of a release in build/dist/ (VERSION=V1.0)
     make release-check ETH=IP   # board-test and board-match, the stamp for release.py tag
 
 The board targets (`board-*`, `release-check`) need `ETH=IP` or
-`PORT=DEVICE` and a NiceMonMEGA65 checkout, V3.3 or later, with its
+`PORT=DEVICE` and a NiceMonMEGA65 checkout, V4.0 or later, with its
 submodule nice_cpu (`NICEMON=DIR`). They are not in CI; run them only
 when the user asks.
 
