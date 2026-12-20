@@ -11,7 +11,7 @@ host build statically, which needs glibc's static library: `libc6-dev`
 has it on Debian and Ubuntu, `glibc-static` on Fedora.
 
     make             # list the targets
-    make deps        # nice_cpu V3.3, niceemu V3.3, and the FFO positions into deps/
+    make deps        # nice_cpu V4.0, niceemu V4.0, and the FFO positions into deps/
     make all         # build/nice/ for niceemu, build/mega65/ for the MEGA65, build/host/ for the host
     make test        # the tests, on the host and in niceemu, and of tools/release.py
     make perft-deep  # perft to depth 11 on the host, without the checks (a few seconds)
