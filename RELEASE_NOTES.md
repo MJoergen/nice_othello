@@ -14,6 +14,45 @@ A release is named `Vmajor.minor`, and its files are
 the release is built with, and the NiceMonMEGA65 release it was
 checked on.
 
+## V1.2 (2026-12-20)
+
+The builds for NiceMonMEGA65 V4.0, with nice_cpu V4.0. The engine
+plays as in V1.1.
+
+**What it needs**
+
+- The MEGA65 builds need the monitor of NiceMonMEGA65 V4.0 or later.
+  Its programs start at 0x40000, where 0x8000, so they do not run under
+  an older monitor, and V1.1's do not run under V4.0. From the SD card,
+  as before: `RUN "nice_othello-V1.2.bin"`.
+- The builds for niceemu need niceemu of nice_cpu V4.0, the window
+  build for the windowed front end.
+- The host build is for x86_64 Linux, linked statically.
+- Built with nice_cpu V4.0.
+- The Nexys4DDR gives a program 56K words, and the MEGA65 builds need
+  about 79K, so they do not run there.
+
+**The builds**
+
+- The text front end for the MEGA65 has 16% less code, and the
+  windowed one 17%: an instruction with a small constant is one word
+  from nice_cpu V3.5 on. A search takes about as many steps as in
+  V1.1, with the same moves, scores, and nodes, and the board runs as
+  fast: 58 million steps a second in the middle game, and 61 million
+  when it solves.
+
+**From a checkout**
+
+- The board targets, `make board-test` and the others, need a checkout
+  of NiceMonMEGA65 V4.0 or later, with its submodule nice_cpu.
+- `make size` checks the builds against the 120K words that the
+  monitor gives a program, where 88K, and that each image ends below
+  0x5C800, where `LOAD` stops.
+
+Checked on a MEGA65 R6 under NiceMonMEGA65 V4.0.1, whose core runs
+nice_cpu V4.0: `make board-test` passed, and in `make board-match`
+the board won both games, with no illegal move.
+
 ## V1.1 (2026-12-13)
 
 The builds for NiceMonMEGA65 V3.3, with nice_cpu V3.3. The engine

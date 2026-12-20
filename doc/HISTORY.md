@@ -177,11 +177,24 @@ text in the others; it blanks them. The board was measured again, at
 nice_cpu V3.1 and V3.2 also brought sound, a bitmap mode, sprites, and
 the keys held down. The front ends use none of them.
 
+## V1.2: nice_cpu V4.0 and NiceMonMEGA65 V4.0 (2026-12-20)
+
+The work was on the branch `dev-V1.2`, after nice_chess V1.5, which
+made the same move. NiceMonMEGA65 V4.0 moved a program's start from
+0x8000 to 0x40000, and gave it 120K words, where 88K. nice_cpu went
+from V3.3 to V4.0, whose `nicebuild.py --monitor` builds at the new
+address. Its one-word instructions with small constants made the code
+16 to 17% smaller, and changed no output. The board tools type the new
+`SYS 0x40000`, and `make size` takes the new budget (LOG.md). The board
+ran at the same speed as before, and passed the check on an R6 under
+V4.0.1. The builds do not run under an older monitor.
+
 ## Decisions
 
 1. nice_cpu was pinned to V2.0, the release nice_chess used, to V2.4
-   for the release V1.0, and is pinned to V3.3, the release of the core
-   of NiceMonMEGA65 V3.3, for V1.1.
+   for the release V1.0, to V3.3, the release of the core of
+   NiceMonMEGA65 V3.3, for V1.1, and is pinned to V4.0, the release of
+   the core of NiceMonMEGA65 V4.0, for V1.2.
 2. Black is X and white is O, and a position is 64 characters and the
    side to move, as in Edax and NBoard, so that positions can be passed
    between them.

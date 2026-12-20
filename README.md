@@ -47,7 +47,7 @@ On a PC, make the folder `NICE` in the root of the card and copy
 in the MEGA65 and type at BASIC's `READY.`, with the release's tag,
 such as:
 
-    RUN "nice_othello-V1.1.bin"
+    RUN "nice_othello-V1.2.bin"
 
 `nice_othello-text-TAG.bin` is the text front end, on the monitor's
 console: the UART, or the Ethernet port (NiceMonMEGA65's README says

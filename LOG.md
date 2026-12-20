@@ -2,6 +2,50 @@
 
 Investigations made during the development (doc/HISTORY.md), newest first.
 
+## 2026-12-20: nice_cpu V4.0, and NiceMonMEGA65 V4.0.1
+
+NiceMonMEGA65 V4.0 runs a program at `0x40000`, where `0x8000`, with
+nice_cpu V4.0; V4.0.1 adds HTTPS, and pins the same nice_cpu.
+
+- The pin (`86dd01a`): nice_cpu V3.3 to V4.0. `make test` passes, and
+  no `*.expected` file changes. From V3.5 on, an instruction with a
+  small constant is one word. The steps of the tests in niceemu:
+  `nice_search` 133376779, where 133512733 (-0.10%), `nice_perft7`
+  10617617, where 10616205 (+0.01%), and `nice_ffo1` 256410039, where
+  256575816 (-0.06%).
+- The memory of a program (`58b8f8a`): `0x40000` to `0x5DFFF`, 120K
+  words. `LOAD` writes no word from `0x5DC00` up, nor in the TLS area
+  of the client, `0x5C800` to `0x5DBFF`. The 36 words of the monitor's
+  routines and the 2 of `SYS` are as before (monitor/README.md of
+  V4.0.1). By `make size`, in words:
+
+  | Build | Code at V3.3 | Code at V4.0 | Needs | Budget | Image | Image budget |
+  |---|---:|---:|---:|---:|---:|---:|
+  | Text | 16250 | 13568 | 79707 | 122842 | 79104 | 116736 |
+  | Windowed | 12980 | 10832 | 76759 | 122842 | 76380 | 116736 |
+
+  A fifth page of memory, 16K words, would now fit; the table stays at
+  `TT_BITS` 13, so the searches stay as they are.
+- The Nexys4DDR gives a program `0x40000` to `0x4DFFF`, 56K words. The
+  linear memory alone is 64K, so the builds do not run there.
+- The tools: the checkout was a clone of the tag V4.0.1, with its
+  submodule at nice_cpu V4.0; the main checkout was on a branch after
+  it. Its `tools/lib/load.py` types `SYS 0x40000`.
+- `make release-check ETH=192.168.1.67` on `58b8f8a`, a MEGA65 R6
+  under V4.0.1: `make board-test` passed in 20 seconds, and in `make
+  board-match` the board won both games, 48-16 and 39-25 (the host
+  0/2, -46 discs), as for V1.1, with no illegal move, in 208 seconds.
+- The speed of the board, as on 2026-12-13: the same input in niceemu
+  and on the board, for the searches of more than 5 million steps:
+
+  | Searches | | Million steps a second |
+  |---|---:|---:|
+  | The solves of FFO #1 in `search.input`, 14 empty squares | 2 | 61.6 |
+  | `new`, then `go depth 7` in the moves of a game | 13 | 56.9 to 58.2, median 57.7 |
+
+  So the 58 and 61 million of V1.1 hold, and the times of README.md
+  and `platform_clock_second` stay.
+
 ## 2026-12-13: The check on the board for V1.1
 
 `make release-check ETH=192.168.1.67` on `1fb0b5a`, a MEGA65 whose
